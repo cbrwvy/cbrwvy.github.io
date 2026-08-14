@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Иван Курылев - Backend / Fullstack Developer (PHP · Laravel). Резюме."/>
+    <meta name="theme-color" content="#ffffff"/>
+    <title>Иван Курылев - Curriculum vitae</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --ink: #111111;
+            --paper: #ffffff;
+            --gray: #7d7d7d;
+            --gray-soft: #b8b8b8;
+            --orange: #f26522;
+            --green: #46a05a;
+            --rule: 2px;
+            --font: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+            color-scheme: light;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--orange);
+            outline-offset: 3px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .sheet {
+            width: min(100% - 2.5rem, 1440px);
+            margin-inline: auto;
+        }
+
+        /* --- рисованные от руки пометки --- */
+        .mark {
+            position: relative;
+            display: inline-block;
+        }
+
+        .scr {
+            position: absolute;
+            pointer-events: none;
+            overflow: visible;
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 1.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .scr--ellipse {
+            inset: -18% -6% -18% -6%;
+            width: 112%;
+            height: 136%;
+        }
+
+        .scr--ring {
+            inset: -30% -18%;
+            width: 136%;
+            height: 160%;
+        }
+
+        .scr--under {
+            left: 0;
+            right: 0;
+            bottom: -0.42em;
+            width: 100%;
+            height: 0.5em;
+        }
+
+        .scr--x {
+            inset: -10% -4%;
+            width: 108%;
+            height: 120%;
+        }
+
+        .scr--photo-loop {
+            inset: -7% -11% -5% -10%;
+            width: 122%;
+            height: 114%;
+            stroke-width: 1.45;
+        }
+
+        .scr--photo-tick {
+            left: -18%;
+            top: 8%;
+            width: 42%;
+            height: 28%;
+            stroke-width: 1.35;
+        }
+
+        .scr--photo-tick-b {
+            right: -14%;
+            bottom: 10%;
+            width: 36%;
+            height: 22%;
+            stroke-width: 1.35;
+        }
+
+        .scr--orange {
+            stroke: var(--orange);
+        }
+
+        /* --- верхняя панель --- */
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.6rem 0 0.55rem;
+            background: color-mix(in srgb, var(--paper) 92%, transparent);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .bar__nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15rem 1.15rem;
+            color: var(--gray);
+        }
+
+        .bar__nav a:hover {
+            color: var(--ink);
+        }
+
+        .bar__actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+        }
+
+        .bar__btn {
+            font: inherit;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: var(--rule) solid var(--ink);
+            background: none;
+            color: var(--ink);
+            padding: 0.24rem 0.65rem;
+            cursor: pointer;
+        }
+
+        a.bar__btn {
+            display: inline-block;
+            text-decoration: none;
+            line-height: inherit;
+        }
+
+        .bar__btn:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        /* --- ЭКРАН 1: альбомный разворот --- */
+        .fold {
+            min-height: calc(100dvh - 2.6rem);
+            display: grid;
+            grid-template-rows: auto auto 1fr auto;
+            gap: clamp(0.85rem, 1.9vh, 1.7rem);
+            padding-bottom: 3.6rem;
+        }
+
+        .head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 1.5rem 2rem;
+            padding-top: clamp(0.5rem, 2vh, 1.6rem);
+        }
+
+        .head__name {
+            margin: 0 0 0.15rem;
+            font-size: clamp(2rem, 4.4vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            line-height: 0.98;
+        }
+
+        .head__role {
+            display: inline-block;
+            margin-bottom: 0.7rem;
+            color: var(--orange);
+            font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .head__role .scr {
+            stroke: var(--orange);
+        }
+
+        .head__facts {
+            display: grid;
+            gap: 0.08rem;
+            font-size: clamp(0.86rem, 1.35vw, 1.05rem);
+            line-height: 1.42;
+        }
+
+        .head__facts a:hover {
+            color: var(--orange);
+        }
+
+        .head__facts .mark {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .photo {
+            position: relative;
+            margin: 0;
+            width: clamp(120px, 15vw, 188px);
+        }
+
+        .photo__cap {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-align: right;
+        }
+
+        .photo__strike {
+            text-decoration: none;
+        }
+
+        .photo__frame {
+            position: relative;
+            display: block;
+        }
+
+        .photo__frame .scr {
+            z-index: 2;
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(1) contrast(1.06);
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-line {
+            display: flex;
+            align-items: baseline;
+            gap: 1.1rem;
+        }
+
+        .title-line h2 {
+            margin: 0;
+            font-size: clamp(1.3rem, 2.4vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .title-line::after {
+            content: "";
+            flex: 1;
+            height: var(--rule);
+            background: var(--ink);
+            transform: translateY(-0.3em);
+        }
+
+        .title-line span {
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(1rem, 2vw, 2.2rem);
+            align-content: center;
+        }
+
+        .col__head {
+            display: block;
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.15rem, 2vw, 1.75rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            text-align: right;
+        }
+
+        .col__body {
+            font-size: clamp(0.82rem, 1.15vw, 0.96rem);
+            line-height: 1.48;
+            color: var(--ink);
+        }
+
+        .col__body p + p {
+            margin-top: 0.6rem;
+        }
+
+        .col__body em {
+            font-style: normal;
+            color: var(--gray);
+        }
+
+        .col__body strong {
+            font-weight: 700;
+        }
+
+        .col__stack {
+            display: grid;
+            gap: 0.22rem;
+        }
+
+        .col__stack li {
+            text-wrap: pretty;
+        }
+
+        .col__stack b {
+            font-weight: 700;
+        }
+
+        .col--accent .col__body b {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        /* --- горизонтальный таймлайн внизу первого экрана --- */
+        .rail {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            padding-top: 1.6rem;
+            border-top: var(--rule) solid var(--ink);
+        }
+
+        .rail__node {
+            position: relative;
+            padding-left: 1.1rem;
+            font-size: clamp(0.76rem, 1.05vw, 0.9rem);
+            line-height: 1.4;
+        }
+
+        .rail__node::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -1.95rem;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--ink);
+        }
+
+        .rail__date {
+            display: block;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rail__text {
+            display: block;
+            color: var(--gray);
+        }
+
+        .rail__node--now .rail__date {
+            color: var(--orange);
+        }
+
+        .rail__node--now::before {
+            background: var(--orange);
+        }
+
+        /* --- ЭКРАН 2: подробности --- */
+        .details {
+            padding: clamp(2rem, 6vh, 4rem) 0 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: clamp(1.6rem, 4vw, 4rem);
+            align-items: start;
+        }
+
+        .tl {
+            --tl-indent: 1.5rem;
+            --tl-dot: 11px;
+            --tl-line: 3px;
+            --tl-head-size: 0.95rem;
+            --tl-head-lh: 1.35;
+            --tl-head-pad: 0.18rem;
+            position: relative;
+            padding-left: var(--tl-indent);
+        }
+
+        .tl::before {
+            content: "";
+            position: absolute;
+            left: calc((var(--tl-dot) - var(--tl-line)) / 2);
+            top: calc(var(--tl-head-size) * var(--tl-head-lh) + var(--tl-head-pad) + var(--rule) / 2);
+            bottom: 6px;
+            width: var(--tl-line);
+            background: var(--ink);
+        }
+
+        .tl__item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 5.4rem minmax(0, 1fr);
+            gap: 0 0.9rem;
+            padding: 0 0 1.5rem;
+        }
+
+        .tl__item:last-child {
+            padding-bottom: 0;
+        }
+
+        .tl__head {
+            position: relative;
+            grid-column: 1 / -1;
+            margin: 0 0 0.3rem;
+            font-size: var(--tl-head-size);
+            line-height: var(--tl-head-lh);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            text-align: right;
+            border-bottom: var(--rule) solid var(--ink);
+            padding-bottom: var(--tl-head-pad);
+        }
+
+        .tl__head::before {
+            content: "";
+            position: absolute;
+            left: calc(-1 * var(--tl-indent));
+            top: calc(100% + var(--rule) / 2);
+            width: var(--tl-dot);
+            height: var(--tl-dot);
+            border-radius: 50%;
+            background: var(--ink);
+            transform: translateY(-50%);
+        }
+
+        .tl__date {
+            font-size: 0.66rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+            padding-top: 0.15rem;
+            white-space: nowrap;
+        }
+
+        .tl__body {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            text-align: right;
+            color: var(--ink);
+        }
+
+        .tl__body em {
+            font-style: normal;
+            color: var(--gray);
+        }
+
+        .tl__body b {
+            font-weight: 700;
+        }
+
+        .tl__body .win {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .tl__body .ok {
+            color: var(--green);
+        }
+
+        .side {
+            display: grid;
+            gap: clamp(1.4rem, 3vh, 2.2rem);
+        }
+
+        .side__block h3 {
+            display: block;
+            margin: 0 0 0.7rem;
+            font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            text-align: right;
+        }
+
+        .side__block p,
+        .side__block li {
+            font-size: 0.87rem;
+            line-height: 1.5;
+        }
+
+        .side__block p + p {
+            margin-top: 0.65rem;
+        }
+
+        .side__list li {
+            padding: 0.42rem 0;
+            border-bottom: 1px solid var(--gray-soft);
+        }
+
+        .side__list li:last-child {
+            border-bottom: none;
+        }
+
+        .side__list b {
+            font-weight: 700;
+        }
+
+        .side__list em {
+            font-style: normal;
+            color: var(--gray);
+        }
+
+        /* --- проекты --- */
+        .projects {
+            padding: clamp(2.2rem, 6vh, 4rem) 0 0;
+        }
+
+        .projects__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.4rem, 3vw, 2.6rem);
+            padding-top: 1.5rem;
+        }
+
+        .prj {
+            display: grid;
+            grid-template-columns: 2.4rem minmax(0, 1fr);
+            gap: 0 0.9rem;
+            align-content: start;
+        }
+
+        .prj__num {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            font-variant-numeric: tabular-nums;
+            padding-top: 0.28rem;
+        }
+
+        .prj__main {
+            min-width: 0;
+        }
+
+        .prj__title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.2rem 0.8rem;
+            margin: 0 0 0.35rem;
+            padding-bottom: 0.22rem;
+            border-bottom: var(--rule) solid var(--ink);
+        }
+
+        .prj__title h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+        }
+
+        .prj__role {
+            font-size: 0.72rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        .prj__stack {
+            margin-bottom: 0.5rem;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--gray);
+        }
+
+        .prj__list li {
+            position: relative;
+            padding-left: 0.95rem;
+            margin-bottom: 0.32rem;
+            font-size: 0.83rem;
+            line-height: 1.45;
+        }
+
+        .prj__list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.58em;
+            width: 6px;
+            height: 1.5px;
+            background: var(--ink);
+        }
+
+        .prj__list b {
+            font-weight: 700;
+        }
+
+        /* --- контакты и подвал --- */
+        .contact {
+            padding: clamp(2.2rem, 6vh, 4rem) 0 0;
+        }
+
+        .contact__grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1rem, 3vw, 2.6rem);
+            padding-top: 1.4rem;
+        }
+
+        .contact__item {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .contact__item span {
+            display: block;
+            font-size: 0.66rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact__item a:hover {
+            color: var(--orange);
+        }
+
+        .foot {
+            margin-top: clamp(2.2rem, 6vh, 3.5rem);
+            padding: 0.9rem 0 2.4rem;
+            border-top: 1px solid var(--gray-soft);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.6rem 2rem;
+            font-size: 0.66rem;
+            line-height: 1.5;
+            color: var(--gray);
+        }
+
+        .foot p {
+            max-width: 46rem;
+        }
+
+        @media (max-width: 1080px) {
+            .cols {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.2rem 1.6rem;
+            }
+
+            /* при переносе на вторую строку точки крепятся к самим пунктам, а не к верхней линии */
+            .rail {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                row-gap: 1.5rem;
+                column-gap: 1.5rem;
+            }
+
+            .rail__node {
+                padding-left: 1.35rem;
+            }
+
+            .rail__node::before {
+                top: 0.3rem;
+                left: 0;
+            }
+
+            .fold {
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .details,
+            .projects__grid,
+            .contact__grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .head {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+
+            .photo {
+                width: clamp(96px, 26vw, 140px);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .sheet {
+                width: min(100% - 1.6rem, 1440px);
+            }
+
+            .bar {
+                justify-content: flex-end;
+            }
+
+            .bar__nav {
+                display: none;
+            }
+
+            .head {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.2rem;
+            }
+
+            .photo {
+                width: 152px;
+                margin-inline: auto;
+                justify-self: center;
+            }
+
+            .photo__cap {
+                text-align: center;
+                white-space: nowrap;
+                font-size: 1rem;
+            }
+
+            /* заголовок секции: линейка уходит под строку на всю ширину */
+            .title-line {
+                flex-wrap: wrap;
+                gap: 0.1rem 0.7rem;
+            }
+
+            .title-line::after {
+                flex: 0 0 100%;
+                margin-top: 0.5rem;
+                transform: none;
+            }
+
+            /* заголовки колонок держат правый край, линейка связывает их с левым */
+            .cols {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.5rem;
+            }
+
+            .col__head,
+            .side__block h3 {
+                display: flex;
+                align-items: baseline;
+                gap: 0.8rem;
+                margin-bottom: 0.85rem;
+            }
+
+            .col__head::before,
+            .side__block h3::before {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--gray-soft);
+                transform: translateY(-0.32em);
+            }
+
+            /* карьерная лента становится вертикальной цепочкой */
+            .rail {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 0.95rem;
+                padding-top: 1.5rem;
+            }
+
+            .rail__node:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                left: 4px;
+                top: 1.05rem;
+                bottom: -0.95rem;
+                width: 3px;
+                background: var(--ink);
+            }
+
+            /* хронология: дата остаётся отдельной колонкой у линии */
+            .tl {
+                --tl-indent: 1.2rem;
+                --tl-head-size: 0.88rem;
+            }
+
+            .tl__item {
+                grid-template-columns: 4.3rem minmax(0, 1fr);
+                gap: 0 0.7rem;
+                padding-bottom: 1.35rem;
+            }
+
+            .tl__date {
+                font-size: 0.62rem;
+            }
+
+            /* проекты: подпись роли всегда на своей строке */
+            .prj {
+                grid-template-columns: 1.9rem minmax(0, 1fr);
+                gap: 0 0.7rem;
+            }
+
+            .prj__title {
+                display: block;
+            }
+
+            .prj__role {
+                display: block;
+                margin-top: 0.1rem;
+            }
+
+            .contact__grid {
+                gap: 1.1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm 11mm;
+            }
+
+            body {
+                font-size: 9.2pt;
+                line-height: 1.32;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .bar,
+            .no-print {
+                display: none !important;
+            }
+
+            .sheet {
+                width: 100%;
+            }
+
+            /* Печать всегда как десктоп, без планшетных/мобильных сеток */
+            .fold {
+                min-height: 0;
+                gap: 0.7rem;
+                padding-bottom: 0;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .head {
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                gap: 0.9rem 1.4rem;
+                padding-top: 0;
+            }
+
+            .photo {
+                width: 32mm !important;
+                margin-inline: 0 !important;
+                justify-self: end;
+            }
+
+            .photo__cap {
+                text-align: right !important;
+                font-size: 9pt;
+            }
+
+            .cols {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 0.7rem 1rem !important;
+                align-content: start;
+            }
+
+            .col__head,
+            .side__block h3 {
+                display: block;
+                margin-bottom: 0.45rem;
+            }
+
+            .col__head::before,
+            .side__block h3::before {
+                display: none;
+            }
+
+            .title-line {
+                flex-wrap: nowrap;
+            }
+
+            .title-line::after {
+                flex: 1 1 auto !important;
+                margin-top: 0 !important;
+                transform: translateY(-0.3em);
+            }
+
+            .rail {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 0.65rem;
+                padding-top: 1.15rem;
+                row-gap: 0;
+            }
+
+            .rail__node {
+                padding-left: 1.05rem;
+            }
+
+            .rail__node::before {
+                top: -1.5rem;
+                left: 0;
+            }
+
+            .rail__node:not(:last-child)::after {
+                content: none;
+            }
+
+            .details {
+                grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+                gap: 1rem 1.6rem;
+                padding-top: 0.4rem;
+                align-items: start;
+            }
+
+            .projects {
+                padding-top: 0.7rem;
+            }
+
+            .projects__grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.65rem 1.3rem;
+                padding-top: 0.65rem;
+            }
+
+            .prj {
+                grid-template-columns: 2.1rem minmax(0, 1fr);
+                gap: 0 0.7rem;
+            }
+
+            .prj__title {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                justify-content: space-between;
+            }
+
+            .prj__role {
+                margin-top: 0;
+            }
+
+            .prj__list li {
+                margin-bottom: 0.18rem;
+                font-size: 8.3pt;
+            }
+
+            .prj__stack {
+                margin-bottom: 0.3rem;
+                font-size: 7.8pt;
+            }
+
+            .contact {
+                padding-top: 0.7rem;
+            }
+
+            .contact__grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 0.55rem 1.4rem;
+                padding-top: 0.55rem;
+            }
+
+            .foot {
+                display: block;
+                margin-top: 0.7rem;
+                padding: 0.45rem 0 0;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .foot p {
+                max-width: none;
+            }
+
+            .foot p + p {
+                margin-top: 0.3rem;
+            }
+
+            .prj,
+            .tl__item,
+            .side__block,
+            .contact,
+            .foot {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sheet">
+    <header class="bar no-print">
+        <nav class="bar__nav" aria-label="Навигация">
+            <a href="#top">Обзор</a>
+            <a href="#chrono">Хронология</a>
+            <a href="#projects">Проекты</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <div class="bar__actions">
+            <a class="bar__btn" href="resume.md" download="Ivan-Kurylev-CV.md" title="Упрощённая версия резюме для ИИ-агентов">MD</a>
+            <button class="bar__btn" type="button" id="print-btn">PDF</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ЭКРАН 1 - всё главное без прокрутки -->
+        <section class="fold" id="top">
+            <div class="head">
+                <div>
+                    <h1 class="head__name">Иван Курылев</h1>
+                    <p>
+              <span class="head__role mark">
+                Senior Fullstack Developer (Backend-focused)
+                <svg class="scr scr--under" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 7C58 2 142 10 297 4" vector-effect="non-scaling-stroke"/>
+                  <path d="M8 10C74 6 168 12 291 8" vector-effect="non-scaling-stroke" opacity=".5"/>
+                </svg>
+              </span>
+                    </p>
+                    <div class="head__facts">
+                        <p>
+                <span class="mark">
+                  ~7 лет
+                  <svg class="scr scr--ring" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M96 10C78 3 40 2 20 8 4 13 2 26 16 33c16 8 62 9 84 1 10-4 12-12 2-17"
+                          vector-effect="non-scaling-stroke"/>
+                  </svg>
+                </span>
+                            коммерческого и продуктового опыта, PHP / Laravel
+                        </p>
+                        <p>Web, EdTech &amp; AI</p>
+                        <p>Рассматриваю удалённый формат</p>
+                        <p><a href="mailto:cyberwavy@gmail.com">cyberwavy@gmail.com</a></p>
+                        <p><a href="https://t.me/cbrwvy" target="_blank" rel="noopener noreferrer">t.me/cbrwvy</a> · <a
+                                href="https://github.com/cbrwvy" target="_blank" rel="noopener noreferrer">github.com/cbrwvy</a>
+                        </p>
+                    </div>
+                </div>
+
+                <figure class="photo">
+                    <figcaption class="photo__cap">
+                        Моё
+                        <span class="mark photo__strike">
+                лучшее
+                <svg class="scr scr--x" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M6 8C38 12 78 22 114 28" vector-effect="non-scaling-stroke"/>
+                  <path d="M112 7C76 14 40 22 8 29" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                        фото
+                    </figcaption>
+                    <div class="photo__frame mark">
+                        <svg class="scr scr--photo-loop" viewBox="0 0 200 160" preserveAspectRatio="none"
+                             aria-hidden="true">
+                            <path d="M18 22C48 6 132 2 168 14c28 10 36 38 28 78-8 42-38 62-92 66-52 4-96-18-106-58-8-32 8-62 20-74 6-6 18-10 28-8"
+                                  vector-effect="non-scaling-stroke"/>
+                            <path d="M26 30C62 12 128 8 162 22c22 10 28 40 18 74-10 36-42 52-88 54-48 2-86-20-94-54-6-26 10-52 22-62"
+                                  vector-effect="non-scaling-stroke" opacity=".45"/>
+                        </svg>
+                        <svg class="scr scr--photo-tick" viewBox="0 0 80 50" preserveAspectRatio="none"
+                             aria-hidden="true">
+                            <path d="M6 18C18 8 38 6 54 16" vector-effect="non-scaling-stroke"/>
+                            <path d="M10 28C24 16 44 14 68 24" vector-effect="non-scaling-stroke" opacity=".7"/>
+                            <path d="M22 38C34 30 48 28 62 34" vector-effect="non-scaling-stroke" opacity=".5"/>
+                        </svg>
+                        <svg class="scr scr--photo-tick-b" viewBox="0 0 70 44" preserveAspectRatio="none"
+                             aria-hidden="true">
+                            <path d="M8 28C22 16 44 12 64 20" vector-effect="non-scaling-stroke"/>
+                            <path d="M14 36C30 24 48 22 62 30" vector-effect="non-scaling-stroke" opacity=".55"/>
+                        </svg>
+                        <img src="main_photo.png" alt="Фото профиля Ивана Курылева" width="188" height="250"/>
+                    </div>
+                </figure>
+            </div>
+
+            <div class="title-line">
+                <h2>Curriculum vitae</h2>
+                <span>Резюме · 2026</span>
+            </div>
+
+            <div class="cols">
+                <section class="col">
+                    <h3 class="col__head">
+              <span class="mark">
+                Профиль
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M287 24C252 8 172 3 106 8 44 13 8 24 7 36c-1 13 46 22 122 22 64 0 145-7 162-20 6-4 1-10-9-14"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <div class="col__body">
+                        <p>Backend, Микросервисы, AI / LLM, RAG, AI-агенты, EdTech, Платежи, Интеграции, Менторство</p>
+                        <p>В разработке активно использую AI-агентов: исследование кода, рефакторинг, декомпозиция
+                            задач.</p>
+                        <p><em>Коммерческий опыт в компании и продуктовая разработка собственного продукта с
+                            пользователями.</em></p>
+                    </div>
+                </section>
+
+                <section class="col">
+                    <h3 class="col__head">
+              <span class="mark">
+                Стек
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M290 22C258 7 174 2 108 7 46 12 6 23 8 36c2 12 48 21 120 21 66 0 148-8 164-21 5-4 0-9-10-13"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <div class="col__body">
+                        <ul class="col__stack">
+                            <li><b>Languages</b> - PHP 7.1–8.3, JavaScript, TypeScript</li>
+                            <li><b>Backend</b> - Laravel, REST, Swagger / OpenAPI</li>
+                            <li><b>Frontend</b> - Vue.js</li>
+                            <li><b>Databases</b> - PostgreSQL, MySQL, Redis</li>
+                            <li><b>Architecture</b> - DDD, CQRS, Event-driven</li>
+                            <li><b>Testing</b> - TDD, PHPUnit, integration, E2E</li>
+                            <li><b>Infrastructure</b> - AWS, Docker, Traefik</li>
+                            <li><b>Async</b> - Temporal, Redis</li>
+                            <li><b>Observability</b> - Sentry, Zabbix, OpenTelemetry</li>
+                            <li><b>AI</b> - LLM, RAG, Agents</li>
+                            <li><b>Payments</b> - YooKassa, CloudPayments, Stripe, PayPal, RoboKassa</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="col">
+                    <h3 class="col__head">
+              <span class="mark">
+                Итоги
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M286 25C250 9 168 4 104 9 44 14 9 25 9 37c0 13 47 21 121 21 65 0 146-8 162-21 5-5-1-10-11-13"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <div class="col__body col--accent">
+                        <p><b>CourseEditor</b> - собственный EdTech-продукт с живыми пользователями</p>
+                        <p>Ядро платформы: микросервисы, платежи, мультитенантность, 14 сервисов</p>
+                        <p><b>AI Gateway</b> спроектирован и выведен в прод с нуля</p>
+                        <p><b>Zero-downtime</b> миграция домена пользователей</p>
+                        <p><b>4 проекта</b> в проде: деплой и Zabbix</p>
+                    </div>
+                </section>
+
+                <section class="col">
+                    <h3 class="col__head">
+              <span class="mark">
+                Цели
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M288 23C254 8 172 3 106 8 44 13 7 24 8 37c1 12 47 21 121 21 65 0 147-8 163-21 5-4 0-10-10-13"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <div class="col__body">
+                        <p>Senior Backend / роли с архитектурной ответственностью</p>
+                        <p>AI-платформы, интеграции, высоконагруженные сервисы</p>
+                        <p>Готов рассматривать <b>Go</b>: стек в компании и в продукте - PHP / Laravel, язык готов
+                            освоить на задачах</p>
+                        <p><em>Русский, родной. English, чтение документации.</em></p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="rail">
+                <div class="rail__node">
+                    <span class="rail__date">2014 - 2018</span>
+                    <span class="rail__text">УлГТУ, прикладная информатика</span>
+                </div>
+                <div class="rail__node">
+                    <span class="rail__date">2019</span>
+                    <span class="rail__text">ImageSpark, Intranet — стажёр</span>
+                </div>
+                <div class="rail__node">
+                    <span class="rail__date">2020 - 2026</span>
+                    <span class="rail__text">CourseEditor, PaLMS (СДО Кадрцентр), Any2text, G-AI-TEWAY</span>
+                </div>
+                <div class="rail__node rail__node--now">
+                    <span class="rail__date">2026</span>
+                    <span class="rail__text">Открыт к предложениям</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2 - подробности -->
+        <section class="details" id="chrono">
+            <div>
+                <div class="title-line" style="margin-bottom:1.5rem">
+                    <h2>Хронология</h2>
+                    <span>Образование · опыт</span>
+                </div>
+
+                <div class="tl">
+                    <article class="tl__item">
+                        <h3 class="tl__head">Образование</h3>
+                        <p class="tl__date">2014 - 2018</p>
+                        <div class="tl__body">
+                            <b>Ульяновский государственный технический университет</b><br/>
+                            Факультет информационных систем и технологий<br/>
+                            <em>Прикладная информатика в экономике, высшее</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Практика</h3>
+                        <p class="tl__date">2017 / 2018</p>
+                        <div class="tl__body">
+                            <b>ООО «СимбирСофт»</b><br/>
+                            <em>Практикант, два потока курсов повышения квалификации</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Курсы</h3>
+                        <p class="tl__date">2019</p>
+                        <div class="tl__body">
+                            <b>Geekbrains</b><br/>
+                            <em>Основы HTML / CSS и PHP, JavaScript начальный уровень</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">ImageSpark</h3>
+                        <p class="tl__date">04.09.2019</p>
+                        <div class="tl__body">
+                            <b>Стажёр на внутреннем проекте Intranet</b><br/>
+                            Внутренний сайт и система для сотрудников<br/>
+                            <em>Формальных грейдов не было, роль определялась задачами</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Продукты</h3>
+                        <p class="tl__date">2020</p>
+                        <div class="tl__body">
+                            <b>Переход на courseditor и другие продукты</b><br/>
+                            <em>Собственный продукт компании с пользователями</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Backend / Fullstack</h3>
+                        <p class="tl__date">2020 - 2026</p>
+                        <div class="tl__body">
+                            <b>Архитектура и код, AI Gateway / RAG, микросервисы</b><br/>
+                            Платежи и интеграции, деплой и Zabbix-мониторинг<br/>
+                            <em>courseditor, g-ai-teway, palms, any2text, kadrcentr, vshgu</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Команда</h3>
+                        <p class="tl__date">2021 - 2026</p>
+                        <div class="tl__body">
+                            <b>Менторство стажёров, код-ревью</b><br/>
+                            Декомпозиция эпиков, оценка сроков<br/>
+                            <em>Самостоятельные встречи с заказчиками</em>
+                        </div>
+                    </article>
+
+                    <article class="tl__item">
+                        <h3 class="tl__head">Завершение</h3>
+                        <p class="tl__date">23.07.2026</p>
+                        <div class="tl__body">
+                            <span class="win">Открыт к предложениям</span><br/>
+                            <em>Senior Backend, архитектура, интеграции, удалённо</em>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="side">
+                <section class="side__block">
+                    <h3>
+              <span class="mark">
+                Роль
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M288 24C254 8 170 3 105 8 44 13 8 24 8 37c0 12 47 21 121 21 65 0 147-8 163-21 5-4 0-10-10-13"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <p>
+                        Senior Fullstack-разработчик (Backend-focused) с почти 7 годами коммерческого опыта в PHP /
+                        Laravel
+                        и продуктовой разработкой собственного продукта компании.
+                        Пришёл в ImageSpark стажёром в 2019 на внутренний проект <b>Intranet</b> — сайт и система
+                        для сотрудников. С 2020 перешёл на продуктовые проекты и вырос до разработчика, который
+                        закрывает задачи целиком: архитектура, код, интеграции, деплой, мониторинг, менторство.
+                    </p>
+                    <p>
+                        Основной фокус - backend и микросервисы для EdTech. Ядро - <b>courseditor</b>, собственный
+                        продукт
+                        с живыми пользователями. Среди проектов также продуктовый AI Gateway
+                        с интеграцией внешних LLM-провайдеров и RAG, <em>а не разработка самих моделей</em>.
+                        В повседневной работе активно использую AI-инструменты: ассистенты в IDE, LLM для исследования
+                        кода,
+                        рефакторинга и ускорения рутины.
+                    </p>
+                    <p>
+                        Основной язык в компании и в продукте - PHP / Laravel. К стеку на <b>Go</b> открыт: языка пока
+                        нет в проде,
+                        готов освоить его на рабочих задачах.
+                    </p>
+                </section>
+
+                <section class="side__block">
+                    <h3>
+              <span class="mark">
+                Компетенции
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M290 23C256 7 172 2 106 7 44 12 6 24 8 37c2 12 48 21 120 21 66 0 148-8 164-21 5-4 0-10-10-14"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <ul class="side__list">
+                        <li><b>Backend</b> - PHP 7.1–8.3, Laravel, REST API, Swagger / OpenAPI, Backpack CRUD, JWT / SSO, Bouncer</li>
+                        <li><b>AI</b> - LLM, RAG, Agents, LiteLLM, prompt-chain engine, SSE streaming, AWS
+                            SigV4 / STS, HMAC webhooks
+                        </li>
+                        <li><b>Базы данных</b> - MySQL, PostgreSQL, Redis, MinIO / S3</li>
+                        <li><b>DevOps</b> - AWS, Docker, multi-stage build, Traefik, Zabbix, Sentry,
+                            Centrifugo, release management
+                        </li>
+                        <li><b>Async / платежи</b> - Temporal, Redis Queues, Stripe, PayPal, YooKassa, CloudPayments, RoboKassa
+                        </li>
+                        <li><b>Архитектура</b> - микросервисы, DDD / composer-пакеты, CQRS, Event-driven,
+                            мультитенантность, Specification / Strategy / Factory / Pipeline, xAPI / LRS
+                        </li>
+                        <li><b>Frontend / Admin</b> - Vue.js, TypeScript, Blade, Backpack UI, HTML / CSS / JS
+                        </li>
+                        <li><b>Тестирование</b> - TDD, PHPUnit, integration, E2E</li>
+                    </ul>
+                </section>
+
+                <section class="side__block">
+                    <h3>
+              <span class="mark">
+                Процессы
+                <svg class="scr scr--ellipse" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M286 25C252 9 168 4 104 9 44 14 9 25 9 37c0 13 47 21 121 21 65 0 146-8 162-21 5-5-1-10-11-13"
+                        vector-effect="non-scaling-stroke"/>
+                </svg>
+              </span>
+                    </h3>
+                    <p>
+                        Рефакторинг легаси без остановки развития фич, код-ревью, менторство стажёров и
+                        джунов,
+                        декомпозиция эпиков на задачи, планирование спринтов (Scrum / Kanban), встречи с заказчиками.
+                        AI в разработке - рабочий инструмент, а не отдельный «эксперимент».
+                    </p>
+                    <p><em>GitLab, YouTrack, Redmine, Notion</em></p>
+                </section>
+            </div>
+        </section>
+
+        <!-- Проекты -->
+        <section class="projects" id="projects">
+            <div class="title-line">
+                <h2>Проекты</h2>
+                <span>Ключевые продукты</span>
+            </div>
+
+            <div class="projects__grid">
+                <article class="prj">
+                    <p class="prj__num">01</p>
+                    <div class="prj__main">
+                        <div class="prj__title">
+                            <h3>g-ai-teway</h3>
+                            <span class="prj__role">AI Gateway · архитектор</span>
+                        </div>
+                        <p class="prj__stack">PHP / Laravel, MySQL, Redis, MinIO / S3, LiteLLM, Keycloak,
+                            Backpack, Guzzle</p>
+                        <ul class="prj__list">
+                            <li><b>RAG-пайплайн</b> - чанкинг, эмбеддинги, retrieval, параллельный
+                                rollout со старыми эндпоинтами
+                            </li>
+                            <li><b>Движок цепочек моделей</b> с шаблонизацией промптов для сценариев «тема → лонгрид»,
+                                «текст → картинка»
+                            </li>
+                            <li><b>AWS SigV4 + STS вручную</b> для MinIO / S3 без AWS SDK, двухуровневый fallback между
+                                провайдерами
+                            </li>
+                            <li><b>Изоляция биллинга через LiteLLM</b>, real-time метрики в Redis, HMAC-подписанные
+                                вебхуки
+                            </li>
+                            <li>DB-driven реестр AI-моделей с админкой - подключение провайдера без редеплоя</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="prj">
+                    <p class="prj__num">02</p>
+                    <div class="prj__main">
+                        <div class="prj__title">
+                            <h3>courseditor</h3>
+                            <span class="prj__role">EdTech · главный backend / архитектор</span>
+                        </div>
+                        <p class="prj__stack">PHP 8.3, Laravel 11, MySQL, Redis, Docker + Traefik, Centrifugo, JWT,
+                            FFmpeg, Bouncer, Sentry, YooKassa / CloudPayments, xAPI / LRS</p>
+                        <ul class="prj__list">
+                            <li><b>Ядро платформы из 14 сервисов</b> - курсы, auth, id, disk, тренажёры, ce-auth и id
+                            </li>
+                            <li><b>Вынес домен пользователей</b> в отдельный сервис id: zero-downtime миграция (~7000 пользователей), окно 1–2 часа
+                            </li>
+                            <li><b>Платёжный контур</b> - идемпотентная YooKassa и виджет CloudPayments в одном
+                                интерфейсе после разделения флоу
+                            </li>
+                            <li><b>Team / Workspace</b> - мультитенантность, RBAC + лимиты тарифа, feature flags для
+                                мультибренда
+                            </li>
+                            <li><b>Контракт с AI Gateway</b> - responseType → route → insertion для фронта и бэка, Guzzle
+                            </li>
+                            <li><b>Экспорт курсов</b> - Composer-пакет php-scorm-packager, FFmpeg-пайплайн видео, Docker
+                                multi-stage со вшитым плеером в артефакт бэка
+                            </li>
+                            <li><b>Deadlock под нагрузкой</b> на course_items / лонгридах - нашёл в Sentry, выровнял
+                                порядок блокировок в транзакциях
+                            </li>
+                            <li><b>xAPI / LRS</b> слоями-декораторами, SSO между поддоменами, JWT между сервисами; сам вёл
+                                релизы и Zabbix без постоянного devops
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="prj">
+                    <p class="prj__num">03</p>
+                    <div class="prj__main">
+                        <div class="prj__title">
+                            <h3>any2text</h3>
+                            <span class="prj__role">SaaS · деплой с нуля</span>
+                        </div>
+                        <p class="prj__stack">PHP / Laravel, Temporal, Redis Queues, Socialite, l5-swagger, Stripe /
+                            PayPal / RoboKassa</p>
+                        <ul class="prj__list">
+                            <li>Очереди <b>Redis по доменам</b> (transcode / payments), workflow через <b>Temporal</b>
+                                (saga)
+                            </li>
+                            <li>Мультипровайдерная авторизация <b>Socialite</b> - 7 провайдеров, платёжные интеграции
+                            </li>
+                            <li>REST API с автодокументацией, UTM-трекинг, RapidAPI, внешний ASR (Whisper), 50+ языков
+                            </li>
+                            <li>Самостоятельно вывел проект в прод до появления инфраструктуры релиза, на этапе MVP</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="prj">
+                    <p class="prj__num">04</p>
+                    <div class="prj__main">
+                        <div class="prj__title">
+                            <h3>palms</h3>
+                            <span class="prj__role">LMS · DDD-пакеты</span>
+                        </div>
+                        <p class="prj__stack">PHP / Laravel, DDD packages, Specification pattern, Bouncer, Centrifugo,
+                            PasswordBroker</p>
+                        <ul class="prj__list">
+                            <li>Сквозная фича <b>«admin обходит tenant-scope»</b> через три слоя: Auth Provider →
+                                Service → Roles
+                            </li>
+                            <li>Расширил <b>Specification pattern</b>, полностью реализовал password reset flow</li>
+                            <li>Совместное проектирование <b>мультитенантности</b>, синхронизация composer.lock между ~9
+                                пакетами
+                            </li>
+                            <li>Руководство деплоем и мониторингом (Zabbix)</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="prj">
+                    <p class="prj__num">05</p>
+                    <div class="prj__main">
+                        <div class="prj__title">
+                            <h3>kadrcentr · vshgu</h3>
+                            <span class="prj__role">Клиентские форки LMS</span>
+                        </div>
+                        <p class="prj__stack">PHP / Laravel, CourseEditor API, ETL, RBAC</p>
+                        <ul class="prj__list">
+                            <li><b>kadrcentr</b> - интеграция CourseEditor API, Coursometer, ETL-импорт, ролевая модель
+                            </li>
+                            <li><b>vshgu</b> - потоки и когорты с лимитами попыток, модуль уведомлений</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="contact" id="contact">
+            <div class="title-line">
+                <h2>Контакты</h2>
+                <span>Предпочтительно удалённо</span>
+            </div>
+
+            <div class="contact__grid">
+                <p class="contact__item">
+                    <span>Почта</span>
+                    <a href="mailto:cyberwavy@gmail.com">cyberwavy@gmail.com</a>
+                </p>
+                <p class="contact__item">
+                    <span>Telegram</span>
+                    <a href="https://t.me/cbrwvy" target="_blank" rel="noopener noreferrer">@cbrwvy</a>
+                </p>
+                <p class="contact__item">
+                    <span>GitHub / сайт</span>
+                    <a href="https://github.com/cbrwvy" target="_blank"
+                       rel="noopener noreferrer">github.com/cbrwvy</a><br/>
+                    <a href="https://cbrwvy.github.io" target="_blank" rel="noopener noreferrer">cbrwvy.github.io</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>
+            Пишу код. Создаю системы.
+            <br/>
+            © <span id="year"></span> Иван Курылев
+        </p>
+    </footer>
+</div>
+
+<script>
+    (function () {
+        document.getElementById("year").textContent = String(new Date().getFullYear());
+        document.getElementById("print-btn").addEventListener("click", function () {
+            window.print();
+        });
+    })();
+</script>
+</body>
+</html>
