@@ -17,7 +17,7 @@ languages:
   ru: native
   en: reading documentation
 contacts:
-  email: cyberwavy@gmail.com
+  email: cbrwvy@gmail.com
   telegram: https://t.me/cbrwvy
   github: https://github.com/cbrwvy
   site: https://cbrwvy.github.io

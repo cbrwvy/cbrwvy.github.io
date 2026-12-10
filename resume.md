@@ -17,7 +17,7 @@ languages:
   ru: native
   en: reading documentation
 contacts:
-  email: cyberwavy@gmail.com
+  email: cbrwvy@gmail.com
   telegram: https://t.me/cbrwvy
   github: https://github.com/cbrwvy
   site: https://cbrwvy.github.io
@@ -25,15 +25,15 @@ contacts:
 
 ## Summary
 
-Senior Fullstack Developer (Backend-focused) with almost 7 years of commercial experience in PHP / Laravel and product development of the company's own product with live users.
+Senior Fullstack Developer (Backend-focused) with almost 7 years of commercial experience in PHP / Laravel, including product development of the company's own product with real users.
 
 Started at ImageSpark (2019-09-04) as an intern on the internal Intranet project (an internal website and system for employees; there were no formal grades, the role was defined by the tasks). Since 2020 — product projects. Covers the full cycle: architecture, code, integrations, deployment, monitoring, mentoring.
 
-Main focus — backend and microservices for EdTech. The core is CourseEditor. The projects also include a product AI Gateway integrating external LLM providers and RAG, rather than building the models themselves.
+Main focus — backend and microservices for EdTech. The core is CourseEditor. The projects also include an AI Gateway built as a product, integrating external LLM providers and RAG, rather than developing the models themselves.
 
 In daily work uses AI tools: IDE assistants and LLMs for code exploration, refactoring and speeding up routine work — as a working tool, not as an experiment.
 
-The main language at the company and in the product is PHP / Laravel. Open to a Go stack: the language is not in production yet, ready to learn it on the job.
+The main language at the company and in the product is PHP / Laravel. Open to a Go stack: no production experience with it yet, ready to learn it on the job.
 
 ## Target roles
 
@@ -59,7 +59,7 @@ The main language at the company and in the product is PHP / Laravel. Open to a 
 
 ## Highlights
 
-- CourseEditor — the company's own EdTech product with users; lead backend / architect of a core of 14 services
+- CourseEditor — the company's own EdTech product with real users; lead backend / architect of a core of 14 services
 - AI Gateway (G-AI-TEWAY) designed and taken to production from scratch
 - Zero-downtime migration of the user domain (~7,000 users) into a separate id service
 - 4 projects in production: independent deployment and monitoring (Zabbix)
@@ -69,28 +69,28 @@ The main language at the company and in the product is PHP / Laravel. Open to a 
 | Period | What |
 |---|---|
 | 2014–2018 | UlSTU (Ulyanovsk State Technical University), applied informatics in economics (higher education) |
-| 2017 / 2018 | Internship, SimbirSoft LLC, two cohorts of professional development courses |
+| 2017 / 2018 | Internship, SimbirSoft LLC; two cohorts of professional development courses |
 | 2019 | Geekbrains: HTML / CSS, PHP, JavaScript (beginner level) |
 | 2019-09-04 | ImageSpark, intern, internal Intranet project |
 | 2020 | Moved to CourseEditor and other company products |
 | 2020–2026 | Architecture and code, AI Gateway / RAG, microservices, payments, deployment and Zabbix: CourseEditor, G-AI-TEWAY, PaLMS, Any2text, kadrcentr, vshgu |
 | 2021–2026 | Intern mentoring, code review, epic decomposition, time estimation, customer meetings |
-| 2026-07-23 | Completion at ImageSpark; open to offers (Senior Backend, architecture, integrations, remote) |
+| 2026-07-23 | Finished at ImageSpark; open to offers (Senior Backend, architecture, integrations, remote) |
 
 ## Projects
 
 ### CourseEditor — EdTech, lead backend / architect
 
-The company's own product with live users. PHP 8.3, Laravel 11, MySQL, Redis, Docker + Traefik, Centrifugo, JWT, FFmpeg, Bouncer, Sentry, YooKassa / CloudPayments, xAPI / LRS.
+The company's own product with real users. PHP 8.3, Laravel 11, MySQL, Redis, Docker + Traefik, Centrifugo, JWT, FFmpeg, Bouncer, Sentry, YooKassa / CloudPayments, xAPI / LRS.
 
 - Platform core of 14 services: courses, auth, id, disk, simulators, ce-auth and id
 - Extracted the user domain into a separate id service: zero-downtime migration (~7,000 users), 1–2 hour window
 - Payment subsystem: idempotent YooKassa and the CloudPayments widget in a single interface after splitting the flow
-- Team / Workspace: multi-tenancy, RBAC + plan limits, feature flags for multi-brand
+- Team / Workspace: multi-tenancy, RBAC + plan limits, feature flags for multi-brand setups
 - AI Gateway contract: responseType → route → insertion for frontend and backend, Guzzle
 - Course export: Composer package php-scorm-packager, FFmpeg video pipeline, Docker multi-stage build with the player embedded in the backend artifact
-- Deadlock under load on course_items / long-form content: found it in Sentry, aligned the lock order in transactions
-- xAPI / LRS via decorator layers, SSO across subdomains, JWT between services; handled releases and Zabbix himself without a dedicated devops engineer
+- Deadlock under load on course_items / long-form content: found it in Sentry, made the lock order consistent across transactions
+- xAPI / LRS as decorator layers, SSO across subdomains, JWT between services; ran releases and Zabbix himself without a full-time DevOps engineer
 
 ### G-AI-TEWAY — AI Gateway, architect
 
@@ -106,7 +106,7 @@ A single integration point for external LLM providers and RAG. PHP / Laravel, My
 
 PHP / Laravel, Temporal, Redis Queues, Socialite, l5-swagger, Stripe / PayPal / RoboKassa.
 
-- Redis queues per domain (transcode / payments); workflows via Temporal (saga)
+- Domain-specific Redis queues (transcode / payments); saga workflows via Temporal
 - Socialite: 7 authentication providers; payment integrations
 - REST API with auto-generated documentation, UTM tracking, RapidAPI, external ASR (Whisper), 50+ languages
 - Independently took the project to production at the MVP stage, before release infrastructure existed
